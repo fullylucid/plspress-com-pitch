@@ -135,8 +135,10 @@
   .wand-toggle .wand-state{color:var(--ink-faint)}
   .wand-toggle[aria-pressed="true"] .wand-state{color:var(--affirm)}
 
-  .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:20px;
-    position:relative;z-index:2}
+  /* four products: one, two or four across — never three, which strands the fourth */
+  .shelf{display:grid;grid-template-columns:1fr;gap:20px;position:relative;z-index:2}
+  @media(min-width:600px){.shelf{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1000px){.shelf{grid-template-columns:repeat(4,1fr)}}
   /* 20% opaque card face — the near-black press bed and the wand ripple reads through it.
      Only the backing is translucent; type and artwork stay fully opaque. */
   .item{padding:18px 18px 22px;display:flex;flex-direction:column;
@@ -149,8 +151,7 @@
     justify-content:center;aspect-ratio:1/1}
   .sticker-face::after{content:"";position:absolute;inset:7px;border:1px dashed rgba(255,255,255,.22);
     border-radius:13px;pointer-events:none}
-  .sticker-face svg{width:100%;height:100%;max-width:150px;fill:none;stroke-width:1.6;
-    stroke-linecap:round;stroke-linejoin:round}
+  .sticker-face img{width:100%;height:100%;max-width:240px;object-fit:contain}
   .item:hover .sticker,.item:focus-within .sticker{transform:translateY(-5px) rotate(-1.2deg);
     box-shadow:0 22px 40px -22px rgba(0,0,0,.95)}
   .item h3{font-weight:800;font-size:19px;letter-spacing:-.01em;margin-top:18px}
@@ -339,18 +340,11 @@
 
       <article class="item window reveal">
         <div class="sticker"><div class="sticker-face">
-          <svg viewBox="0 0 120 120" aria-label="Sticker artwork: a pulse line crossing the numerals 369">
-            <path d="M8 62h18l8-24 12 46 9-30 7 16 8-12h42" stroke="#00EAFF" stroke-width="2.6"/>
-            <circle cx="26" cy="62" r="3.4" stroke="#00EAFF"/>
-            <circle cx="112" cy="58" r="3.4" stroke="#00EAFF"/>
-            <text x="60" y="99" text-anchor="middle" fill="#00EAFF" stroke="none"
-              font-family="ui-monospace,Menlo,monospace" font-size="24" font-weight="700"
-              letter-spacing="6">369</text>
-            <path d="M18 22h84" stroke="rgba(255,255,255,.28)" stroke-dasharray="3 6"/>
-          </svg>
+          <img src="stickers/pls-pulsechain.webp" width="714" height="800" loading="lazy" decoding="async"
+               alt="PLS PulseChain sticker: the PulseChain pulse hexagon crackling with lightning, above the letters PLS">
         </div></div>
-        <h3>Pulse 369</h3>
-        <p>The chain ID, die-cut clean. Matte finish, no backing halo.</p>
+        <h3>PLS PulseChain</h3>
+        <p>The pulse hex, charged with lightning, PLS set big across the base.</p>
         <div class="chip-stock">In stock</div>
         <div class="meta"><div class="usd" data-usd="5">$5</div>
           <div class="pls"><span data-pls-for="5">502,008</span> PLS<br>3 in wide</div></div>
@@ -358,16 +352,11 @@
 
       <article class="item window reveal">
         <div class="sticker"><div class="sticker-face">
-          <svg viewBox="0 0 120 120" aria-label="Sticker artwork: concentric holographic foil rings">
-            <circle cx="60" cy="60" r="44" stroke="url(#foil)" stroke-width="2.8"/>
-            <circle cx="60" cy="60" r="33" stroke="url(#foil)" stroke-width="1.6" opacity=".8"/>
-            <circle cx="60" cy="60" r="22" stroke="url(#foil)" stroke-width="1.2" opacity=".6"/>
-            <path d="M34 60h9l5-12 8 24 6-16 4 8h20" stroke="url(#foil)" stroke-width="2.4"/>
-            <path d="M60 8v10M60 102v10M8 60h10M102 60h10" stroke="url(#foil)" stroke-width="1.6"/>
-          </svg>
+          <img src="stickers/pulsechain-global-network.webp" width="373" height="402" loading="lazy" decoding="async"
+               alt="PulseChain Global Network sticker: a round seal reading PulseChain Global Network, est. 2023, around the pulse hexagon">
         </div></div>
-        <h3>Holo Foil PLS</h3>
-        <p>Spectrum foil on black. Shifts through the whole ramp under a light.</p>
+        <h3>PulseChain Global Network</h3>
+        <p>A seal for the network: the pulse hex at its center, est. 2023.</p>
         <div class="chip-stock">In stock</div>
         <div class="meta"><div class="usd" data-usd="7">$7</div>
           <div class="pls"><span data-pls-for="7">702,811</span> PLS<br>2.5 in wide</div></div>
@@ -375,17 +364,11 @@
 
       <article class="item window reveal">
         <div class="sticker"><div class="sticker-face">
-          <svg viewBox="0 0 120 120" aria-label="Sticker artwork: a key forming the words self custody">
-            <circle cx="34" cy="52" r="17" stroke="#0080FF" stroke-width="2.6"/>
-            <circle cx="34" cy="52" r="6" stroke="#0080FF" stroke-width="2"/>
-            <path d="M49 58l44 24M79 71l-6 11M89 76l-5 10" stroke="#0080FF" stroke-width="2.6"/>
-            <text x="60" y="106" text-anchor="middle" fill="#0080FF" stroke="none"
-              font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700"
-              letter-spacing="2.4">SELF CUSTODY</text>
-          </svg>
+          <img src="stickers/pls-worldwide.webp" width="381" height="416" loading="lazy" decoding="async"
+               alt="PLS Worldwide sticker: the pulse hexagon over a neon globe, reading PLS Worldwide, one chain, one world">
         </div></div>
-        <h3>Self Custody</h3>
-        <p>Two words, one rule. Sized for a laptop lid, matte laminate.</p>
+        <h3>PLS Worldwide</h3>
+        <p>The pulse hex over a neon globe. One chain, one world.</p>
         <div class="chip-stock">In stock</div>
         <div class="meta"><div class="usd" data-usd="4">$4</div>
           <div class="pls"><span data-pls-for="4">401,606</span> PLS<br>3 in wide</div></div>
@@ -393,63 +376,19 @@
 
       <article class="item window reveal">
         <div class="sticker"><div class="sticker-face">
-          <svg viewBox="0 0 120 120" aria-label="Sticker artwork: a node network with linked validators">
-            <path d="M60 26L26 48M60 26l34 22M26 48v28M94 48v28M26 76l34 20M94 76L60 96M26 48l68 28M94 48L26 76"
-                  stroke="#8000FF" stroke-width="1.5" opacity=".75"/>
-            <circle cx="60" cy="26" r="7" stroke="#8000FF" stroke-width="2.4"/>
-            <circle cx="26" cy="48" r="6" stroke="#8000FF" stroke-width="2.2"/>
-            <circle cx="94" cy="48" r="6" stroke="#8000FF" stroke-width="2.2"/>
-            <circle cx="26" cy="76" r="6" stroke="#8000FF" stroke-width="2.2"/>
-            <circle cx="94" cy="76" r="6" stroke="#8000FF" stroke-width="2.2"/>
-            <circle cx="60" cy="96" r="7" stroke="#8000FF" stroke-width="2.4"/>
-          </svg>
+          <img src="stickers/i-love-pls.webp" width="364" height="372" loading="lazy" decoding="async"
+               alt="I Love PLS sticker: I, a heart with a heartbeat line, PLS, and PulseChain underneath">
         </div></div>
-        <h3>Node Runner</h3>
-        <p>For the people keeping the chain honest from a spare room.</p>
+        <h3>I Love PLS</h3>
+        <p>A heart with a heartbeat. Say it on a laptop lid.</p>
         <div class="chip-stock">In stock</div>
         <div class="meta"><div class="usd" data-usd="6">$6</div>
           <div class="pls"><span data-pls-for="6">602,410</span> PLS<br>3.5 in wide</div></div>
       </article>
 
-      <article class="item window reveal">
-        <div class="sticker"><div class="sticker-face">
-          <svg viewBox="0 0 120 120" aria-label="Sticker artwork: a vault door with a frost crystal">
-            <circle cx="60" cy="60" r="42" stroke="#E619E6" stroke-width="2.8"/>
-            <circle cx="60" cy="60" r="13" stroke="#E619E6" stroke-width="2.2"/>
-            <path d="M60 18v13M60 89v13M18 60h13M89 60h13M30 30l9 9M81 81l9 9M90 30l-9 9M39 81l-9 9"
-                  stroke="#E619E6" stroke-width="2.4"/>
-            <path d="M60 47v26M49 53l22 14M71 53L49 67" stroke="#E619E6" stroke-width="1.4" opacity=".8"/>
-          </svg>
-        </div></div>
-        <h3>Cold Storage</h3>
-        <p>A vault door in single-line art. Gloss laminate, thick cut.</p>
-        <div class="chip-stock">In stock</div>
-        <div class="meta"><div class="usd" data-usd="5">$5</div>
-          <div class="pls"><span data-pls-for="5">502,008</span> PLS<br>3 in wide</div></div>
-      </article>
-
-      <article class="item window reveal">
-        <div class="sticker"><div class="sticker-face">
-          <svg viewBox="0 0 120 120" aria-label="Sticker artwork: a tessellated hexagon field">
-            <g stroke="#FF0000" stroke-width="2.2">
-              <path d="M60 20l17 10v20L60 60 43 50V30z"/>
-              <path d="M26 40l17 10v20L26 80 9 70V50z" opacity=".8"/>
-              <path d="M94 40l17 10v20L94 80 77 70V50z" opacity=".8"/>
-              <path d="M60 60l17 10v20l-17 10-17-10V70z" opacity=".62"/>
-            </g>
-          </svg>
-        </div></div>
-        <h3>Hex Lattice</h3>
-        <p>Tessellated hex field, printed edge to edge with no white border.</p>
-        <div class="chip-stock">In stock</div>
-        <div class="meta"><div class="usd" data-usd="6">$6</div>
-          <div class="pls"><span data-pls-for="6">602,410</span> PLS<br>3 in wide</div></div>
-      </article>
-
     </div>
 
-    <p class="shelf-note">Artwork shown is placeholder line-art drawn for this demonstration;
-      product photographs and final copy drop straight into these tiles when the client supplies them.</p>
+    <p class="shelf-note">Prices, sizes and stock shown are placeholders until the catalogue is final.</p>
   </div>
 </section>
 
@@ -586,7 +525,7 @@
     </div>
     <div class="demo-note">
       Design concept by Merritt Digital · demonstration build ·
-      product artwork and copy are placeholders pending client files ·
+      prices, sizes and stock are placeholders pending the final catalogue ·
       token rates are live from CoinGecko and indicative only ·
       no wallet connection and no order is processed in this build
     </div>
